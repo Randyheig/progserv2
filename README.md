@@ -196,6 +196,7 @@ src/
     Repository/  une classe par entité, toutes les requêtes SQL (PDO préparé)
     Controller/  Home, Map, Skatepark
   views/         templates PHP et partials
+  i18n/          load-translation.php et translations/ (fr.php, en.php)
   config/        config.example.php (versionné), config.php (non versionné)
   db/            MCD, MLD, script.sql et donnees_test.sql
 ```
@@ -208,6 +209,30 @@ base `my_database` (phpMyAdmin, <http://localhost:9090>).
 Images de la maquette : `src/public/img/logo.png` (logo du header et du footer)
 et `src/public/img/accueil.jpg` (grande image de l'accueil). Si ces fichiers
 sont absents, le site affiche le nom en texte et un dégradé bleu.
+
+### Gestion multilingue (i18n)
+
+Le site est disponible en français (par défaut) et en anglais, sur toutes les
+pages. Le fonctionnement suit l'exemple du cours (chapitre 07, gestion des
+langues avec des cookies) :
+
+- Les textes du site sont dans deux fichiers de traduction,
+  `src/i18n/translations/fr.php` et `src/i18n/translations/en.php`. Chaque
+  fichier retourne un tableau avec les mêmes clés.
+- La fonction `loadTranslation()` (`src/i18n/load-translation.php`) charge le
+  fichier de la langue demandée, ou le français si le fichier n'existe pas.
+- Dans le footer, les boutons FR / EN envoient un formulaire (POST).
+  `src/public/index.php` enregistre la langue choisie dans le cookie `lang`
+  (30 jours), puis recharge la même page.
+- À chaque page, `index.php` lit le cookie `lang` (seuls `fr` et `en` sont
+  acceptés) et charge le tableau `$traductions`. Les vues affichent les textes
+  avec `$traductions['cle']`.
+- Les noms des modules (rampe, bowl, etc.) sont aussi traduits. Les textes
+  saisis dans la base de données (adresse, informations) restent en français.
+
+Pour ajouter une langue : créer `src/i18n/translations/xx.php` avec les mêmes
+clés, ajouter `'xx'` dans la constante `LANGUAGES` de `src/public/index.php` et
+un bouton dans `src/views/partials/footer.php`.
 
 Seuls les skateparks à l'état `validee` sont affichés. Sans comptes, on ajoute
 les skateparks directement dans phpMyAdmin (table `skatepark`, avec
