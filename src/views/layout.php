@@ -9,7 +9,7 @@
  */
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= e($lang) ?>">
 
 <head>
     <meta charset="UTF-8">

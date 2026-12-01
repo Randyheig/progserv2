@@ -21,6 +21,8 @@ class HomeController extends Controller
     /** Accueil : les 5 skateparks les plus proches si la position est connue, sinon les derniers ajoutés. */
     public function index(): void
     {
+        global $traductions;
+
         $latitude = $this->coordinate('lat', -90, 90);
         $longitude = $this->coordinate('lng', -180, 180);
         $nearby = $latitude !== null && $longitude !== null;
@@ -32,7 +34,7 @@ class HomeController extends Controller
         }
 
         $this->render('home', [
-            'title' => 'Accueil',
+            'title' => $traductions['title_home'],
             'hero' => true,
             'parks' => $parks,
             'nearby' => $nearby,

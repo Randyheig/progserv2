@@ -9,6 +9,9 @@ class View
 {
     public static function render(string $template, array $data = []): void
     {
+        // Traductions et langue chargées dans public/index.php
+        global $traductions, $lang;
+
         extract($data, EXTR_SKIP);
 
         ob_start();

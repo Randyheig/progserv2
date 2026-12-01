@@ -8,5 +8,5 @@
 ?>
 <div class="search-field">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
-    <input type="search" name="q" value="<?= e($searchValue ?? '') ?>" aria-label="Rechercher un skatepark">
+    <input type="search" name="q" value="<?= e($searchValue ?? '') ?>" aria-label="<?= e($traductions['search_label']) ?>">
 </div>

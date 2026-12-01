@@ -6,17 +6,17 @@
 $heroImage = image_url('accueil.jpg');
 ?>
 <section class="home-hero" <?= $heroImage !== null ? 'style="background-image: url(\'' . e($heroImage) . '\')"' : '' ?>>
-    <h1 class="sr-only">Skatearth, les skateparks vaudois</h1>
+    <h1 class="sr-only"><?= e($traductions['home_heading']) ?></h1>
 </section>
 
 <section class="list-section">
     <form class="searchbar" action="index.php" method="get" role="search">
         <input type="hidden" name="page" value="map">
         <?php $searchValue = ''; require APP_ROOT . '/views/partials/searchbar.php'; ?>
-        <a class="filters-btn" href="<?= e(url('map')) ?>">Filtres</a>
+        <a class="filters-btn" href="<?= e(url('map')) ?>"><?= e($traductions['filters']) ?></a>
     </form>
 
-    <h2 class="sr-only"><?= $nearby ? 'Les skateparks les plus proches de toi' : 'Derniers skateparks ajoutés' ?></h2>
+    <h2 class="sr-only"><?= e($nearby ? $traductions['home_nearby'] : $traductions['home_latest']) ?></h2>
 
     <div class="cards">
         <?php foreach ($parks as $park) {
@@ -25,7 +25,7 @@ $heroImage = image_url('accueil.jpg');
     </div>
 
     <?php if ($parks === []) { ?>
-        <p class="empty">Aucun skatepark pour le moment.</p>
+        <p class="empty"><?= e($traductions['home_empty']) ?></p>
     <?php } ?>
 </section>
 

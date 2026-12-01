@@ -1,5 +1,5 @@
 <section class="list-section">
-    <h1 class="map-title">Page introuvable</h1>
-    <p>Cette page n'existe pas ou n'est pas accessible.</p>
-    <p><a class="btn" href="<?= e(url('home')) ?>">Retour à l'accueil</a></p>
+    <h1 class="map-title"><?= e($traductions['title_not_found']) ?></h1>
+    <p><?= e($traductions['not_found_text']) ?></p>
+    <p><a class="btn" href="<?= e(url('home')) ?>"><?= e($traductions['back_home']) ?></a></p>
 </section>

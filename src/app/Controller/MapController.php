@@ -25,6 +25,8 @@ class MapController extends Controller
     /** Carte interactive et liste, avec recherche et filtres. */
     public function index(): void
     {
+        global $traductions;
+
         $filter = $this->creerFiltre();
         $parks = $this->skateparks->search($filter);
 
@@ -42,7 +44,7 @@ class MapController extends Controller
         }
 
         $this->render('map', [
-            'title' => 'Map',
+            'title' => $traductions['title_map'],
             'withMap' => true,
             'parks' => $parks,
             'markers' => $markers,

@@ -9,9 +9,9 @@ $fiche = url('skatepark', ['id' => $park->getId()]);
 <a class="card" href="<?= e($fiche) ?>">
     <span class="card-photo">
         <?php if ($park->getPhotoPrincipale() !== null) { ?>
-            <img src="<?= e($park->getPhotoPrincipale()) ?>" alt="Photo de <?= e($park->getNom()) ?>" loading="lazy">
+            <img src="<?= e($park->getPhotoPrincipale()) ?>" alt="<?= e($traductions['photo_of'] . ' ' . $park->getNom()) ?>" loading="lazy">
         <?php } else { ?>
-            <span class="no-photo">Pas de photo</span>
+            <span class="no-photo"><?= e($traductions['no_photo']) ?></span>
         <?php } ?>
     </span>
     <span class="card-body">
@@ -21,7 +21,7 @@ $fiche = url('skatepark', ['id' => $park->getId()]);
             <span class="card-address"><?= e($park->getAdresse()) ?></span>
         </span>
         <?php if ($park->getDistanceKm() !== null) { ?>
-            <span class="card-distance">À <?= e(number_format($park->getDistanceKm(), 1, '.', '')) ?> km</span>
+            <span class="card-distance"><?= e(sprintf($traductions['distance'], number_format($park->getDistanceKm(), 1, '.', ''))) ?></span>
         <?php } ?>
     </span>
 </a>
