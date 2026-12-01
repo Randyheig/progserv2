@@ -7,7 +7,7 @@ $siteWeb = $park->siteWebUrl();
 $instagram = $park->instagram();
 ?>
 <?php if ($photos !== []) { ?>
-    <img class="park-hero" src="<?= e($photos[0]->getChemin()) ?>" alt="Photo principale de <?= e($park->getNom()) ?>">
+    <img class="park-hero" src="<?= e($photos[0]->getChemin()) ?>" alt="<?= e($traductions['main_photo_of'] . ' ' . $park->getNom()) ?>">
 <?php } else { ?>
     <div class="park-hero park-hero-empty"></div>
 <?php } ?>
@@ -27,9 +27,9 @@ $instagram = $park->instagram();
 
     <div class="park-info">
         <div>
-            <h2>Details:</h2>
+            <h2><?= e($traductions['details']) ?></h2>
             <ul>
-                <li><?= e(ucfirst($park->getEnvironnement())) ?></li>
+                <li><?= e($traductions['environnements'][$park->getEnvironnement()]) ?></li>
                 <li><?= e($park->getTaille()) ?></li>
                 <?php if ($park->getInformationsSupplementaires() !== null) { ?>
                     <li><?= nl2br(e($park->getInformationsSupplementaires())) ?></li>
@@ -37,13 +37,13 @@ $instagram = $park->instagram();
             </ul>
         </div>
         <div>
-            <h2>Modules :</h2>
+            <h2><?= e($traductions['modules']) ?></h2>
             <ul>
                 <?php foreach ($park->getModules() as $module) { ?>
-                    <li><?= e($module->libelle()) ?></li>
+                    <li><?= e($traductions['module_names'][$module->getNom()] ?? $module->libelle()) ?></li>
                 <?php } ?>
                 <?php if ($park->getModules() === []) { ?>
-                    <li>Non renseignés</li>
+                    <li><?= e($traductions['modules_none']) ?></li>
                 <?php } ?>
             </ul>
         </div>
@@ -52,24 +52,24 @@ $instagram = $park->instagram();
     <?php if (count($photos) > 1) { ?>
         <div class="gallery">
             <?php foreach (array_slice($photos, 1) as $photo) { ?>
-                <img src="<?= e($photo->getChemin()) ?>" alt="Photo de <?= e($park->getNom()) ?>" loading="lazy">
+                <img src="<?= e($photo->getChemin()) ?>" alt="<?= e($traductions['photo_of'] . ' ' . $park->getNom()) ?>" loading="lazy">
             <?php } ?>
         </div>
     <?php } ?>
 
     <div class="park-address">
-        <h2>Adresse :</h2>
+        <h2><?= e($traductions['address']) ?></h2>
         <p><?= nl2br(e($park->getAdresse())) ?></p>
     </div>
 
     <?php if ($park->hasCoordinates()) { ?>
-        <div id="park-map" class="map park-map" role="region" aria-label="Carte du skatepark"></div>
+        <div id="park-map" class="map park-map" role="region" aria-label="<?= e($traductions['park_map_label']) ?>"></div>
         <script>
             var position = <?= json_encode([$park->getCoordonnees()->getLatitude(), $park->getCoordonnees()->getLongitude()]) ?>;
             var parkMap = L.map('park-map').setView(position, 15);
             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
-                attribution: '&copy; contributeurs OpenStreetMap'
+                attribution: <?= json_encode($traductions['map_attribution']) ?>
             }).addTo(parkMap);
             L.marker(position).addTo(parkMap);
         </script>

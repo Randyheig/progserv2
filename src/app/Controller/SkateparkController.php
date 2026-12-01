@@ -23,10 +23,12 @@ class SkateparkController extends Controller
     /** Fiche d'un skatepark validé. */
     public function show(): void
     {
+        global $traductions;
+
         $park = $this->skateparks->findById((int) ($this->query('id') ?? 0));
 
         if ($park === null || !$park->isValidee()) {
-            $this->render('404', ['title' => 'Skatepark introuvable'], 404);
+            $this->render('404', ['title' => $traductions['title_park_not_found']], 404);
             return;
         }
 

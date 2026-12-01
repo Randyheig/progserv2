@@ -10,6 +10,37 @@ declare(strict_types=1);
 const APP_ROOT = __DIR__ . '/..';
 
 require APP_ROOT . '/app/helpers.php';
+require APP_ROOT . '/i18n/load-translation.php';
+
+// Gestion multilingue (i18n) : la langue préférée est gardée dans un cookie
+const COOKIE_NAME = 'lang';
+const COOKIE_LIFETIME = 60 * 60 * 24 * 30; // 30 jours
+const DEFAULT_LANG = 'fr';
+const LANGUAGES = ['fr', 'en'];
+
+// Changer la langue préférée (formulaire FR / EN du footer)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['language'])) {
+    $lang = $_POST['language'];
+
+    // On accepte seulement les langues prévues
+    if (!in_array($lang, LANGUAGES, true)) {
+        $lang = DEFAULT_LANG;
+    }
+
+    setcookie(COOKIE_NAME, $lang, time() + COOKIE_LIFETIME);
+
+    // On recharge la même page
+    header('Location: index.php?' . http_build_query($_GET));
+    exit;
+}
+
+// Déterminer la langue préférée
+$lang = $_COOKIE[COOKIE_NAME] ?? DEFAULT_LANG;
+if (!in_array($lang, LANGUAGES, true)) {
+    $lang = DEFAULT_LANG;
+}
+
+$traductions = loadTranslation($lang);
 
 // Chargement automatique : App\Core\Router => src/app/Core/Router.php
 spl_autoload_register(function (string $class): void {

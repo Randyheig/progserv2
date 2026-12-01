@@ -28,8 +28,9 @@ class Router
         $handler = $this->routes[$method][$page] ?? null;
 
         if ($handler === null) {
+            global $traductions;
             http_response_code(404);
-            View::render('404', ['title' => 'Page introuvable']);
+            View::render('404', ['title' => $traductions['title_not_found']]);
             return;
         }
 
