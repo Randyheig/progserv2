@@ -242,6 +242,15 @@ l'exemple du cours (chapitre 08) : `session_start()` au début de
 `src/public/index.php`, mot de passe haché avec `password_hash()` et vérifié avec
 `password_verify()`, et `user_id`, `prenom` et `role` gardés dans `$_SESSION`.
 
+Qui peut voir quoi (autorisation, vérifiée côté serveur) :
+
+- La page profil (`index.php?page=profile`) est réservée aux personnes
+  connectées. Sans être connecté, on est redirigé vers la connexion.
+- La section « Administration » du profil n'est affichée qu'aux admins. Elle
+  liste les skateparks en attente avec les boutons Accepter et Refuser.
+- Accepter ou refuser (`index.php?page=admin-validate`) vérifie aussi le rôle :
+  une personne qui n'est pas admin reçoit la page « Accès refusé » (code 403).
+
 Pour avoir des comptes de test, importer `src/db/comptes_test.sql` après
 `donnees_test.sql`. Mot de passe des deux comptes : `password123`.
 

@@ -119,6 +119,26 @@ class SkateparkRepository extends Repository
     }
 
     /**
+     * Skateparks en attente de validation, du plus ancien au plus récent (section admin).
+     *
+     * @return Skatepark[]
+     */
+    public function findEnAttente(int $limit = 100): array
+    {
+        $sql = self::SELECT . ' WHERE s.etat_validation = :etat ORDER BY s.date_ajout, s.id LIMIT :limit';
+        return $this->getAll($sql, ['etat' => 'en_attente'], $limit);
+    }
+
+    /** Change l'état d'un skatepark ('validee' ou 'refusee') et garde l'admin qui a décidé. */
+    public function updateEtat(int $id, string $etat, int $idAdmin): void
+    {
+        $stmt = $this->pdo->prepare(
+            'UPDATE skatepark SET etat_validation = :etat, id_admin_validateur = :id_admin WHERE id = :id'
+        );
+        $stmt->execute(['etat' => $etat, 'id_admin' => $idAdmin, 'id' => $id]);
+    }
+
+    /**
      * Exécute une requête SQL préparée et renvoie un objet Skatepark par ligne trouvée.
      * La limite est liée comme entier (PDO::PARAM_INT) pour ne jamais concaténer de valeur dans le SQL.
      *

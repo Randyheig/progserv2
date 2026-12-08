@@ -17,6 +17,16 @@ class UtilisateurRepository extends Repository
         return $user ?: null;
     }
 
+    /** Retourne l'utilisateur qui a cet id, ou null s'il n'existe pas. */
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM utilisateur WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+        $user = $stmt->fetch();
+
+        return $user ?: null;
+    }
+
     /** Ajoute un nouvel utilisateur. Le mot de passe doit déjà être haché. */
     public function add(string $nom, string $prenom, string $mailTelephone, string $npa, string $motDePasseHache): void
     {
