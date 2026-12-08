@@ -84,6 +84,19 @@ return [
     'error_account_exists' => 'An account already exists with this e-mail or phone.',
     'error_login' => 'Wrong e-mail / phone or password.',
 
+    // Profile and admin section
+    'title_profile' => 'Profile',
+    'title_forbidden' => 'Access denied',
+    'forbidden_text' => "You don't have permission to access this page.",
+    'menu_profile' => 'Profile',
+    'profile_heading' => 'PROFILE',
+    'field_role' => 'Role',
+    'admin_heading' => 'ADMINISTRATION',
+    'admin_count' => 'To review (%d)',
+    'admin_accept' => 'Accept',
+    'admin_refuse' => 'Refuse',
+    'admin_empty' => 'No skatepark waiting for review.',
+
     // Page 404
     'not_found_text' => 'This page does not exist or is not available.',
     'back_home' => 'Back to home',

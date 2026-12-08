@@ -60,6 +60,7 @@ spl_autoload_register(function (string $class): void {
 use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Controller\MapController;
+use App\Controller\ProfileController;
 use App\Controller\SkateparkController;
 use App\Core\Database;
 use App\Core\Router;
@@ -77,6 +78,10 @@ $router->post('register', [AuthController::class, 'register']);
 $router->get('login', [AuthController::class, 'login']);
 $router->post('login', [AuthController::class, 'login']);
 $router->get('logout', [AuthController::class, 'logout']);
+
+// Pages privées : profil (personnes connectées) et décision admin (admins seulement)
+$router->get('profile', [ProfileController::class, 'show']);
+$router->post('admin-validate', [ProfileController::class, 'validate']);
 
 $page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'home';
 $router->dispatch($page, $_SERVER['REQUEST_METHOD']);
