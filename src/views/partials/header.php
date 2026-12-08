@@ -4,6 +4,12 @@
         <nav>
             <a href="<?= e(url('home')) ?>"><?= e($traductions['menu_home']) ?></a>
             <a href="<?= e(url('map')) ?>"><?= e($traductions['menu_map']) ?></a>
+            <?php if (isset($_SESSION['user_id'])) { ?>
+                <a href="<?= e(url('logout')) ?>"><?= e($traductions['menu_logout']) ?></a>
+            <?php } else { ?>
+                <a href="<?= e(url('login')) ?>"><?= e($traductions['menu_login']) ?></a>
+                <a href="<?= e(url('register')) ?>"><?= e($traductions['menu_register']) ?></a>
+            <?php } ?>
         </nav>
     </details>
 
@@ -11,6 +17,12 @@
         <?php require APP_ROOT . '/views/partials/logo.php'; ?>
     </a>
 
-    <!-- Emplacement du bouton de connexion (comptes pas encore actifs) -->
-    <span class="login-circle" aria-hidden="true"></span>
+    <!-- Bouton de connexion : mène à la connexion, ou à la déconnexion si on est connecté -->
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <a class="login-circle" href="<?= e(url('logout')) ?>" title="<?= e($traductions['menu_logout']) ?>">
+            <?= e(mb_substr($_SESSION['prenom'], 0, 1)) ?>
+        </a>
+    <?php } else { ?>
+        <a class="login-circle" href="<?= e(url('login')) ?>" title="<?= e($traductions['menu_login']) ?>"></a>
+    <?php } ?>
 </header>

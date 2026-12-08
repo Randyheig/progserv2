@@ -635,3 +635,45 @@ main {
     color: inherit;
     cursor: pointer;
 }
+
+/* Comptes : formulaires de connexion et de création de compte */
+.login-circle {
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 420px;
+    margin-bottom: 24px;
+}
+
+.auth-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.auth-form input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #000;
+    border-radius: 10px;
+}
+
+.auth-error {
+    color: #b00020;
+    font-weight: 600;
+}
+
+.auth-success {
+    color: #1b7a3a;
+    font-weight: 600;
+}

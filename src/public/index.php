@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 const APP_ROOT = __DIR__ . '/..';
 
+// Démarre la session (connexion des utilisateurs)
+session_start();
+
 require APP_ROOT . '/app/helpers.php';
 require APP_ROOT . '/i18n/load-translation.php';
 
@@ -54,6 +57,7 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Controller\MapController;
 use App\Controller\SkateparkController;
@@ -66,6 +70,13 @@ $router = new Router();
 $router->get('home', [HomeController::class, 'index']);
 $router->get('map', [MapController::class, 'index']);
 $router->get('skatepark', [SkateparkController::class, 'show']);
+
+// Comptes : créer un compte, se connecter, se déconnecter
+$router->get('register', [AuthController::class, 'register']);
+$router->post('register', [AuthController::class, 'register']);
+$router->get('login', [AuthController::class, 'login']);
+$router->post('login', [AuthController::class, 'login']);
+$router->get('logout', [AuthController::class, 'logout']);
 
 $page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'home';
 $router->dispatch($page, $_SERVER['REQUEST_METHOD']);

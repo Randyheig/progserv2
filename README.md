@@ -234,6 +234,20 @@ Pour ajouter une langue : créer `src/i18n/translations/xx.php` avec les mêmes
 clés, ajouter `'xx'` dans la constante `LANGUAGES` de `src/public/index.php` et
 un bouton dans `src/views/partials/footer.php`.
 
+### Comptes et connexion
+
+On peut créer un compte (`index.php?page=register`), se connecter
+(`index.php?page=login`) et se déconnecter (`index.php?page=logout`), comme dans
+l'exemple du cours (chapitre 08) : `session_start()` au début de
+`src/public/index.php`, mot de passe haché avec `password_hash()` et vérifié avec
+`password_verify()`, et `user_id`, `prenom` et `role` gardés dans `$_SESSION`.
+
+Pour avoir des comptes de test, importer `src/db/comptes_test.sql` après
+`donnees_test.sql`. Mot de passe des deux comptes : `password123`.
+
+- Admin : `equipe@skatearth.ch`
+- Utilisateur : `user@skatearth.ch`
+
 Seuls les skateparks à l'état `validee` sont affichés. Sans comptes, on ajoute
 les skateparks directement dans phpMyAdmin (table `skatepark`, avec
 `etat_validation = 'validee'`).
