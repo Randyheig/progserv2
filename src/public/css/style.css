@@ -661,7 +661,8 @@ main {
     font-weight: 600;
 }
 
-.auth-form input {
+.auth-form input,
+.auth-form textarea {
     font: inherit;
     padding: 10px 12px;
     border: 1px solid #000;

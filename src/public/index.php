@@ -57,7 +57,17 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+// Chargement automatique de PHPMailer, comme dans le cours (chapitre 10) :
+// PHPMailer\PHPMailer\PHPMailer => src/PHPMailer/PHPMailer/PHPMailer.php
+spl_autoload_register(function (string $class): void {
+    $file = APP_ROOT . '/' . str_replace('\\', '/', $class) . '.php';
+    if (is_file($file)) {
+        require $file;
+    }
+});
+
 use App\Controller\AuthController;
+use App\Controller\ContactController;
 use App\Controller\HomeController;
 use App\Controller\MapController;
 use App\Controller\ProfileController;
@@ -78,6 +88,10 @@ $router->post('register', [AuthController::class, 'register']);
 $router->get('login', [AuthController::class, 'login']);
 $router->post('login', [AuthController::class, 'login']);
 $router->get('logout', [AuthController::class, 'logout']);
+
+// Formulaire de contact (public) : envoie un e-mail à l'équipe
+$router->get('contact', [ContactController::class, 'contact']);
+$router->post('contact', [ContactController::class, 'contact']);
 
 // Pages privées : profil (personnes connectées) et décision admin (admins seulement)
 $router->get('profile', [ProfileController::class, 'show']);
