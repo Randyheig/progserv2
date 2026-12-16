@@ -97,6 +97,21 @@ return [
     'admin_refuse' => 'Refuser',
     'admin_empty' => 'Aucun skatepark en attente.',
 
+    // Contact et e-mails
+    'title_contact' => 'Contact',
+    'menu_contact' => 'Contact',
+    'contact_heading' => 'NOUS CONTACTER',
+    'field_name' => 'Nom',
+    'field_email' => 'E-mail',
+    'field_subject' => 'Sujet',
+    'field_message' => 'Message',
+    'contact_button' => 'Envoyer',
+    'contact_success' => 'Message envoyé ! Nous te répondrons rapidement.',
+    'error_email' => "L'adresse e-mail n'est pas valide.",
+    'error_mail' => "Le message n'a pas pu être envoyé. Réessaie plus tard.",
+    'mail_welcome_subject' => 'Bienvenue sur Skatearth !',
+    'mail_welcome_body' => "Salut %s,\n\nTon compte Skatearth a bien été créé. Tu peux maintenant te connecter et ajouter tes skateparks préférés.\n\nÀ bientôt sur Skatearth !",
+
     // Page 404
     'not_found_text' => "Cette page n'existe pas ou n'est pas accessible.",
     'back_home' => "Retour à l'accueil",

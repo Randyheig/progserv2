@@ -50,6 +50,12 @@ class AuthController extends Controller
                 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
                 $this->utilisateurs->add($nom, $prenom, $mailTelephone, $npa, $hashedPassword);
 
+                // E-mail de bienvenue (seulement si la personne a donné un e-mail, pas un téléphone)
+                if (filter_var($mailTelephone, FILTER_VALIDATE_EMAIL)) {
+                    $body = sprintf($traductions['mail_welcome_body'], $prenom);
+                    send_mail($mailTelephone, "{$prenom} {$nom}", $traductions['mail_welcome_subject'], $body);
+                }
+
                 $success = $traductions['register_success'];
             }
         }

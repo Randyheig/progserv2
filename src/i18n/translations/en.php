@@ -97,6 +97,21 @@ return [
     'admin_refuse' => 'Refuse',
     'admin_empty' => 'No skatepark waiting for review.',
 
+    // Contact and e-mails
+    'title_contact' => 'Contact',
+    'menu_contact' => 'Contact',
+    'contact_heading' => 'CONTACT US',
+    'field_name' => 'Name',
+    'field_email' => 'E-mail',
+    'field_subject' => 'Subject',
+    'field_message' => 'Message',
+    'contact_button' => 'Send',
+    'contact_success' => 'Message sent! We will get back to you soon.',
+    'error_email' => 'The e-mail address is not valid.',
+    'error_mail' => 'The message could not be sent. Please try again later.',
+    'mail_welcome_subject' => 'Welcome to Skatearth!',
+    'mail_welcome_body' => "Hi %s,\n\nYour Skatearth account has been created. You can now log in and add your favourite skateparks.\n\nSee you soon on Skatearth!",
+
     // Page 404
     'not_found_text' => 'This page does not exist or is not available.',
     'back_home' => 'Back to home',

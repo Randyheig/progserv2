@@ -64,6 +64,9 @@ section admin du profil n'est visible et accessible que pour les admins.
 - **Pages légales** : le footer renvoie vers les mentions légales et la
   politique de confidentialité, et vers les conditions générales.
 - **Sécurité des mots de passe** : jamais stockés en clair.
+- **E-mails** : un formulaire de contact envoie un e-mail à l'équipe, et un
+  e-mail de bienvenue est envoyé quand on crée un compte avec une adresse
+  e-mail.
 
 ## 4. Description des pages
 
@@ -175,7 +178,12 @@ un site ou une application web sur Internet), avec un compte Infomaniak existant
    tout le contenu du dossier `src/` dans `sites/skatearth.ch/` (sans
    `src/db/`), puis régler le répertoire racine du site sur
    `skatearth.ch/public`. Supprimer le `index.html` par défaut.
-7. **Vérification** : ouvrir https://skatearth.ch pour vérifier que le site est
+7. **E-mails** : créer l'adresse `contact@skatearth.ch` dans le Manager
+   Infomaniak (service mail), puis copier `src/config/mail.ini.example` en
+   `src/config/mail.ini` sur le serveur avec les valeurs Infomaniak (voir la
+   fin du fichier : `mail.infomaniak.com`, port 465, adresse et mot de passe de
+   la boîte mail). Ce fichier n'est pas versionné non plus.
+8. **Vérification** : ouvrir https://skatearth.ch pour vérifier que le site est
    accessible et que la connexion à la base fonctionne.
 
 ## Architecture de l'application (POO)
@@ -197,7 +205,9 @@ src/
     Controller/  Home, Map, Skatepark
   views/         templates PHP et partials
   i18n/          load-translation.php et translations/ (fr.php, en.php)
-  config/        config.example.php (versionné), config.php (non versionné)
+  config/        config.example.php et mail.ini.example (versionnés),
+                 config.php et mail.ini (non versionnés)
+  PHPMailer/     bibliothèque PHPMailer 7.0.0 (envoi d'e-mails)
   db/            MCD, MLD, script.sql et donnees_test.sql
 ```
 
@@ -256,6 +266,37 @@ Pour avoir des comptes de test, importer `src/db/comptes_test.sql` après
 
 - Admin : `equipe@skatearth.ch`
 - Utilisateur : `user@skatearth.ch`
+
+### Envoi d'e-mails
+
+Le site envoie des e-mails avec la bibliothèque
+[PHPMailer](https://github.com/PHPMailer/PHPMailer), comme dans l'exemple du
+cours (chapitre 10) :
+
+- PHPMailer 7.0.0 est copié à la main dans `src/PHPMailer/` (sans Composer).
+  `src/public/index.php` a un deuxième autoloader qui charge ses classes
+  (`PHPMailer\PHPMailer\PHPMailer` => `src/PHPMailer/PHPMailer/PHPMailer.php`).
+- Les informations du serveur SMTP sont dans `src/config/mail.ini` (lu avec
+  `parse_ini_file()`), à créer en copiant `src/config/mail.ini.example`. En
+  local, on utilise Mailpit (hôte `mailpit`, port 1025, sans mot de passe). Sur
+  Infomaniak, on utilise `mail.infomaniak.com` (port 465, avec
+  authentification).
+- La fonction `send_mail()` (`src/app/helpers.php`) envoie un e-mail : elle
+  lit `mail.ini`, prépare PHPMailer et retourne `true` si l'e-mail est parti.
+
+Les e-mails envoyés :
+
+- **Formulaire de contact** (`index.php?page=contact`, page publique, lien
+  « Contact » dans le menu) : nom, e-mail, sujet et message. Après
+  vérification des champs, un e-mail « Nouveau message de contact : [Sujet] »
+  est envoyé à l'adresse `to_email` de `mail.ini`. On peut répondre
+  directement à la personne (Reply-To).
+- **E-mail de bienvenue** : envoyé quand on crée un compte avec une adresse
+  e-mail (pas avec un téléphone), dans la langue choisie sur le site.
+
+Pour tester en local : lancer `docker compose up`, créer un compte ou envoyer
+le formulaire de contact, puis ouvrir Mailpit sur <http://localhost:8025> pour
+voir les e-mails reçus.
 
 Seuls les skateparks à l'état `validee` sont affichés. Sans comptes, on ajoute
 les skateparks directement dans phpMyAdmin (table `skatepark`, avec

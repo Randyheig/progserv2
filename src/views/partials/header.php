@@ -4,6 +4,7 @@
         <nav>
             <a href="<?= e(url('home')) ?>"><?= e($traductions['menu_home']) ?></a>
             <a href="<?= e(url('map')) ?>"><?= e($traductions['menu_map']) ?></a>
+            <a href="<?= e(url('contact')) ?>"><?= e($traductions['menu_contact']) ?></a>
             <?php if (isset($_SESSION['user_id'])) { ?>
                 <a href="<?= e(url('profile')) ?>"><?= e($traductions['menu_profile']) ?></a>
                 <a href="<?= e(url('logout')) ?>"><?= e($traductions['menu_logout']) ?></a>

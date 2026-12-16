@@ -22,3 +22,5 @@ src/public/uploads/*
 
 # Fichiers retirés de la version simple (comptes, likes, ajout, admin)
 /_a_supprimer/
+# Identifiants du serveur d'e-mails
+src/config/mail.ini

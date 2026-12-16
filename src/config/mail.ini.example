@@ -1,0 +1,25 @@
+; Configuration de l'envoi d'e-mails (chapitre 10 du cours)
+; Copier ce fichier en mail.ini et remplacer les valeurs.
+; mail.ini contient un mot de passe : il n'est jamais versionné (voir .gitignore).
+
+; --- En local avec Mailpit (Docker) ---
+host = "mailpit"
+port = 1025
+authentication = false
+username = ""
+password = ""
+from_email = "no-reply@mailpit.localhost"
+from_name = "Skatearth"
+
+; Adresse qui reçoit les messages du formulaire de contact
+to_email = "equipe@skatearth.ch"
+to_name = "Équipe Skatearth"
+
+; --- Sur Infomaniak (production), remplacer les valeurs du haut par : ---
+; host = "mail.infomaniak.com"
+; port = 465
+; authentication = true
+; username = "contact@skatearth.ch"
+; password = "************"
+; from_email = "contact@skatearth.ch"
+; from_name = "Skatearth"
